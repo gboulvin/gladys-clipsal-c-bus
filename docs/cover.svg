@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b3d6b"/>
+  <rect y="400" width="800" height="134" fill="#082d50"/>
+  <!-- the bus: a line with three nodes, each driving a lamp -->
+  <line x1="120" y1="300" x2="680" y2="300" stroke="#f2a900" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#f2a900">
+    <circle cx="200" cy="300" r="18"/><circle cx="400" cy="300" r="18"/><circle cx="600" cy="300" r="18"/>
+  </g>
+  <g stroke="#f2a900" stroke-width="6" stroke-linecap="round">
+    <line x1="200" y1="282" x2="200" y2="236"/><line x1="400" y1="282" x2="400" y2="236"/><line x1="600" y1="282" x2="600" y2="236"/>
+  </g>
+  <g fill="#ffe08a">
+    <circle cx="200" cy="200" r="36"/><circle cx="400" cy="200" r="36"/><circle cx="600" cy="200" r="36"/>
+  </g>
+  <g fill="none" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" opacity="0.6">
+    <circle cx="200" cy="200" r="52"/><circle cx="400" cy="200" r="52"/><circle cx="600" cy="200" r="52"/>
+  </g>
+  <text x="400" y="110" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#9cc4e8" text-anchor="middle">Gladys Assistant</text>
+  <text x="400" y="470" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="bold" fill="#ffffff" text-anchor="middle">Clipsal C-Bus</text>
+</svg>

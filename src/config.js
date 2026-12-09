@@ -1,31 +1,53 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the manifest
+// `config_schema`. This module gives defaults and normalizes the received
+// object, so the rest of the code never deals with `undefined`.
 // -----------------------------------------------------------------------------
 
 // Defaults: they MUST stay consistent with the `default` values declared in the
 // `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
+  host: '127.0.0.1', // the machine running C-Gate
+  command_port: 20023,
+  event_port: 20025,
+  project: 'HOME',
+  network: 254,
+  application: 56, // 56 = lighting
+  groups: '',
+  // Seconds between two reads of the group levels (events are real time, the
+  // poll only catches what was missed). Gladys polls at most once a minute.
   poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
 };
+
+const toInt = (value, fallback) => {
+  const number = Math.trunc(Number(value));
+  return Number.isFinite(number) && value !== '' && value !== null ? number : fallback;
+};
+
+/**
+ * Parse the `groups` text: one entry per line (or separated by `;`), written
+ * `GROUP`, `GROUP=Name` or `GROUP=Name=switch`. `switch` marks an on/off only
+ * load (a relay); anything else is a dimmer.
+ * @returns {{ group: number, name: string, dimmable: boolean }[]}
+ */
+export function parseGroups(text) {
+  const seen = new Set();
+  const groups = [];
+  for (const entry of String(text ?? '').split(/[\n;]/)) {
+    const [rawGroup, rawName, rawKind] = entry.split('=').map((part) => part.trim());
+    const group = Number(rawGroup);
+    if (!/^\d+$/.test(rawGroup ?? '') || group > 255 || seen.has(group)) {
+      continue;
+    }
+    seen.add(group);
+    groups.push({
+      group,
+      name: rawName || `Group ${group}`,
+      dimmable: (rawKind ?? '').toLowerCase() !== 'switch',
+    });
+  }
+  return groups;
+}
 
 /**
  * Merge the user config with the defaults.
@@ -35,11 +57,14 @@ export function normalizeConfig(raw = {}) {
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    // Config may arrive as strings from a form.
+    host: String(raw.host || DEFAULT_CONFIG.host).trim(),
+    command_port: toInt(raw.command_port, DEFAULT_CONFIG.command_port),
+    event_port: toInt(raw.event_port, DEFAULT_CONFIG.event_port),
+    project: String(raw.project || DEFAULT_CONFIG.project).trim(),
+    network: toInt(raw.network, DEFAULT_CONFIG.network),
+    application: toInt(raw.application, DEFAULT_CONFIG.application),
+    groups: String(raw.groups ?? DEFAULT_CONFIG.groups),
+    poll_frequency: toInt(raw.poll_frequency, DEFAULT_CONFIG.poll_frequency),
   };
 }
