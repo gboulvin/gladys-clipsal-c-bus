@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - First version of the Clipsal C-Bus integration, local through C-Gate: lights (dimmers) and switches per C-Bus group, controlled and updated in real time from the bus events.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather driver, scenes and widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-clipsal-c-bus/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-clipsal-c-bus/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-clipsal-c-bus/releases/tag/v1.1.0

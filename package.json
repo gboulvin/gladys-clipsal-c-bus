@@ -1,6 +1,6 @@
 {
   "name": "gladys-clipsal-c-bus",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Clipsal C-Bus integration for Gladys Assistant, local through C-Gate.",
   "type": "module",
