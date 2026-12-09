@@ -2,7 +2,7 @@
   "name": "gladys-clipsal-c-bus",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Clipsal C-Bus integration for Gladys Assistant, local through C-Gate.",
   "type": "module",
   "main": "index.js",
   "scripts": {

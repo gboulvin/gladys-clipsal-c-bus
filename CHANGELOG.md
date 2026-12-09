@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Clipsal C-Bus integration, created from the Gladys JavaScript template.
+- First version of the Clipsal C-Bus integration, local through C-Gate: lights (dimmers) and switches per C-Bus group, controlled and updated in real time from the bus events.
+- Scene trigger "C-Bus group switched", scene actions "Set a C-Bus group" and "Switch all C-Bus groups off", dashboard widget "C-Bus lights".
+- "Test the C-Gate connection" button, documentation and manifest texts in English, French, German and Spanish.
+
+### Removed
+
+- The demo devices, weather driver, scenes and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-clipsal-c-bus/commits/main

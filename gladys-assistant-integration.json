@@ -3,79 +3,211 @@
   "type": "device",
   "name": "Clipsal C-Bus",
   "description": {
-    "en": "Clipsal C-Bus integration for Gladys Assistant.",
-    "fr": "Intégration Clipsal C-Bus pour Gladys Assistant.",
-    "de": "Clipsal C-Bus-Integration für Gladys Assistant.",
-    "es": "Integración de Clipsal C-Bus para Gladys Assistant."
+    "en": "Control Clipsal C-Bus lights and switches locally through C-Gate.",
+    "fr": "Pilotez en local vos lumières et interrupteurs Clipsal C-Bus via C-Gate.",
+    "de": "Clipsal C-Bus Lichter und Schalter lokal über C-Gate steuern.",
+    "es": "Controla luces e interruptores Clipsal C-Bus en local mediante C-Gate."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-clipsal-c-bus:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-clipsal-c-bus/main/cover.png",
-  "categories": ["protocols", "lighting"],
-  "transports": ["local", "cloud"],
+  "categories": ["lighting", "protocols"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "C-Gate server",
+        "fr": "Serveur C-Gate",
+        "de": "C-Gate-Server",
+        "es": "Servidor C-Gate"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The integration talks to C-Gate, the Clipsal server of your C-Bus network, on your local network. No account, no cloud.",
+        "fr": "L'intégration dialogue avec C-Gate, le serveur Clipsal de votre réseau C-Bus, sur votre réseau local. Pas de compte, pas de cloud.",
+        "de": "Die Integration spricht im lokalen Netzwerk mit C-Gate, dem Clipsal-Server Ihres C-Bus-Netzwerks. Kein Konto, keine Cloud.",
+        "es": "La integración habla con C-Gate, el servidor Clipsal de su red C-Bus, en su red local. Sin cuenta ni nube."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://updates.clipsal.com/ClipsalSoftwareDownload/mainsite/cis/technical/cgate.html",
+          "label": {
+            "en": "C-Gate documentation",
+            "fr": "Documentation C-Gate",
+            "de": "C-Gate-Dokumentation",
+            "es": "Documentación de C-Gate"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "C-Gate address",
+        "fr": "Adresse de C-Gate",
+        "de": "C-Gate-Adresse",
+        "es": "Dirección de C-Gate"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "IP address or name of the machine running C-Gate.",
+        "fr": "Adresse IP ou nom de la machine qui exécute C-Gate.",
+        "de": "IP-Adresse oder Name des Rechners, auf dem C-Gate läuft.",
+        "es": "Dirección IP o nombre del equipo que ejecuta C-Gate."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.20",
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": "127.0.0.1"
     },
     {
-      "key": "longitude",
+      "key": "command_port",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Command port",
+        "fr": "Port de commande",
+        "de": "Befehlsport",
+        "es": "Puerto de comandos"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "C-Gate command port (20023 by default).",
+        "fr": "Port de commande de C-Gate (20023 par défaut).",
+        "de": "Befehlsport von C-Gate (standardmäßig 20023).",
+        "es": "Puerto de comandos de C-Gate (20023 por defecto)."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 20023,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "event_port",
+      "type": "number",
+      "label": {
+        "en": "Event port",
+        "fr": "Port d'événements",
+        "de": "Ereignisport",
+        "es": "Puerto de eventos"
+      },
+      "description": {
+        "en": "C-Gate event port (20025 by default), used for real-time updates.",
+        "fr": "Port d'événements de C-Gate (20025 par défaut), pour les mises à jour en temps réel.",
+        "de": "Ereignisport von C-Gate (standardmäßig 20025) für Echtzeit-Updates.",
+        "es": "Puerto de eventos de C-Gate (20025 por defecto), para actualizaciones en tiempo real."
+      },
+      "required": false,
+      "default": 20025,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "project",
+      "type": "string",
+      "label": {
+        "en": "Project name",
+        "fr": "Nom du projet",
+        "de": "Projektname",
+        "es": "Nombre del proyecto"
+      },
+      "description": {
+        "en": "Name of the C-Gate project, as shown in Toolkit.",
+        "fr": "Nom du projet C-Gate, tel qu'affiché dans Toolkit.",
+        "de": "Name des C-Gate-Projekts, wie im Toolkit angezeigt.",
+        "es": "Nombre del proyecto de C-Gate, como se muestra en Toolkit."
+      },
+      "placeholder": {
+        "en": "e.g. HOME",
+        "fr": "ex. HOME",
+        "de": "z. B. HOME",
+        "es": "p. ej. HOME"
+      },
+      "required": true,
+      "default": "HOME"
+    },
+    {
+      "key": "network",
+      "type": "number",
+      "label": {
+        "en": "Network number",
+        "fr": "Numéro de réseau",
+        "de": "Netzwerknummer",
+        "es": "Número de red"
+      },
+      "description": {
+        "en": "C-Bus network number (254 by default).",
+        "fr": "Numéro du réseau C-Bus (254 par défaut).",
+        "de": "Nummer des C-Bus-Netzwerks (standardmäßig 254).",
+        "es": "Número de la red C-Bus (254 por defecto)."
+      },
+      "required": false,
+      "default": 254,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "key": "application",
+      "type": "number",
+      "label": {
+        "en": "Application",
+        "fr": "Application",
+        "de": "Anwendung",
+        "es": "Aplicación"
+      },
+      "description": {
+        "en": "C-Bus application address (56 = lighting).",
+        "fr": "Adresse de l'application C-Bus (56 = éclairage).",
+        "de": "Adresse der C-Bus-Anwendung (56 = Beleuchtung).",
+        "es": "Dirección de la aplicación C-Bus (56 = iluminación)."
+      },
+      "required": false,
+      "default": 56,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "key": "groups",
+      "type": "string",
+      "label": {
+        "en": "Groups",
+        "fr": "Groupes",
+        "de": "Gruppen",
+        "es": "Grupos"
+      },
+      "description": {
+        "en": "One group per line or separated by ;: GROUP=Name, add =switch for an on/off only load. E.g. 1=Living room;2=Plug=switch",
+        "fr": "Un groupe par ligne ou séparés par ; : GROUPE=Nom, ajoutez =switch pour une charge tout-ou-rien. Ex. 1=Salon;2=Prise=switch",
+        "de": "Eine Gruppe pro Zeile oder mit ; getrennt: GRUPPE=Name, =switch für reines Ein/Aus. Z. B. 1=Wohnzimmer;2=Steckdose=switch",
+        "es": "Un grupo por línea o separados por ;: GRUPO=Nombre, añada =switch para una carga solo encendido/apagado. P. ej. 1=Salón;2=Enchufe=switch"
+      },
+      "placeholder": {
+        "en": "e.g. 1=Living room;2=Plug=switch",
+        "fr": "ex. 1=Salon;2=Prise=switch",
+        "de": "z. B. 1=Wohnzimmer;2=Steckdose=switch",
+        "es": "p. ej. 1=Salón;2=Enchufe=switch"
+      },
+      "required": false,
+      "default": ""
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often group levels are re-read, in seconds. Changes on the bus arrive in real time anyway.",
+        "fr": "Fréquence de relecture des niveaux, en secondes. Les changements du bus arrivent de toute façon en temps réel.",
+        "de": "Wie oft die Gruppenwerte neu gelesen werden, in Sekunden. Änderungen am Bus kommen ohnehin in Echtzeit.",
+        "es": "Frecuencia de relectura de los niveles, en segundos. Los cambios del bus llegan igualmente en tiempo real."
       },
       "required": false,
       "default": 300,
@@ -85,65 +217,122 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the C-Gate connection",
+        "fr": "Tester la connexion à C-Gate",
+        "de": "C-Gate-Verbindung testen",
+        "es": "Probar la conexión con C-Gate"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "group_changed",
+      "label": {
+        "en": "C-Bus group switched",
+        "fr": "Groupe C-Bus commuté",
+        "de": "C-Bus-Gruppe geschaltet",
+        "es": "Grupo C-Bus conmutado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A C-Bus group was switched on or off, from a wall switch or Gladys.",
+        "fr": "Un groupe C-Bus a été allumé ou éteint, depuis un interrupteur ou Gladys.",
+        "de": "Eine C-Bus-Gruppe wurde ein- oder ausgeschaltet, per Schalter oder Gladys.",
+        "es": "Un grupo C-Bus se encendió o apagó, desde un interruptor o Gladys."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Group",
+            "fr": "Groupe",
+            "de": "Gruppe",
+            "es": "Grupo"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "group",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Group name",
+            "fr": "Nom du groupe",
+            "de": "Gruppenname",
+            "es": "Nombre del grupo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level (%)",
+            "fr": "Niveau (%)",
+            "de": "Stufe (%)",
+            "es": "Nivel (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_group",
+      "label": {
+        "en": "Set a C-Bus group",
+        "fr": "Régler un groupe C-Bus",
+        "de": "C-Bus-Gruppe einstellen",
+        "es": "Ajustar un grupo C-Bus"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Switch a group on, off, or dim it to a level.",
+        "fr": "Allume, éteint ou règle un groupe à un niveau donné.",
+        "de": "Schaltet eine Gruppe ein, aus oder dimmt sie auf eine Stufe.",
+        "es": "Enciende, apaga o regula un grupo a un nivel."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +340,88 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Group",
+            "fr": "Groupe",
+            "de": "Gruppe",
+            "es": "Grupo"
+          },
           "required": true
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level (%)",
+            "fr": "Niveau (%)",
+            "de": "Stufe (%)",
+            "es": "Nivel (%)"
+          },
+          "required": true,
+          "default": 100,
+          "min": 0,
+          "max": 100
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Applied level (%)",
+            "fr": "Niveau appliqué (%)",
+            "de": "Angewendete Stufe (%)",
+            "es": "Nivel aplicado (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "all_off",
+      "label": {
+        "en": "Switch all C-Bus groups off",
+        "fr": "Éteindre tous les groupes C-Bus",
+        "de": "Alle C-Bus-Gruppen ausschalten",
+        "es": "Apagar todos los grupos C-Bus"
+      },
+      "description": {
+        "en": "Switch off every group configured in the integration.",
+        "fr": "Éteint tous les groupes configurés dans l'intégration.",
+        "de": "Schaltet alle in der Integration konfigurierten Gruppen aus.",
+        "es": "Apaga todos los grupos configurados en la integración."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "switched",
+          "type": "number",
+          "label": {
+            "en": "Groups switched off",
+            "fr": "Groupes éteints",
+            "de": "Ausgeschaltete Gruppen",
+            "es": "Grupos apagados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "cbus_status",
+      "label": {
+        "en": "C-Bus lights",
+        "fr": "Lumières C-Bus",
+        "de": "C-Bus-Lichter",
+        "es": "Luces C-Bus"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live state of your C-Bus groups with an all-off button.",
+        "fr": "État en direct de vos groupes C-Bus avec un bouton tout éteindre.",
+        "de": "Live-Zustand Ihrer C-Bus-Gruppen mit Alles-aus-Taste.",
+        "es": "Estado en vivo de sus grupos C-Bus con botón de apagar todo."
+      },
+      "icon": "lightbulb",
+      "action_timeout_seconds": 30
     }
   ]
 }
